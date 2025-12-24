@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>getrugged.gg</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: #000000;
+            padding: 20px 0;
+            border-bottom: 1px solid #111111;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+        
+        nav a {
+            color: #888888;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: #ffffff;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            background: #000000;
+            text-align: center;
+            border-bottom: 1px solid #111111;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            color: #ffffff;
+            line-height: 1;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #888888;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #000000;
+            color: #ffffff;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            border-radius: 0;
+            text-decoration: none;
+            margin-top: 40px;
+            transition: all 0.3s;
+            border: 2px solid #ffffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background: #ffffff;
+            color: #000000;
+            transform: translateY(-5px);
+        }
+        
+        .cta-button i {
+            margin-left: 15px;
+        }
+        
+        /* ROI Section */
+        .roi-section {
+            padding: 120px 0;
+            background-color: #000000;
+            border-bottom: 1px solid #111111;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 80px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+        }
+        
+        .roi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .roi-card {
+            background: #111111;
+            border-radius: 0;
+            padding: 50px 40px;
+            border: 1px solid #222222;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .roi-card:hover {
+            transform: translateY(-15px);
+            border-color: #444444;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .roi-icon {
+            font-size: 45px;
+            color: #ffffff;
+            margin-bottom: 25px;
+        }
+        
+        .roi-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        
+        .roi-card p {
+            color: #888888;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        
+        .roi-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffffff;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+        
+        /* LETS RUG LOL Card */
+        .rug-card {
+            background: #111111;
+            border-radius: 0;
+            padding: 50px 40px;
+            border: 1px solid #222222;
+            text-align: center;
+            grid-column: 1 / -1;
+            margin-top: 20px;
+        }
+        
+        .rug-title {
+            font-size: 3.5rem;
+            color: #ffffff;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .rug-subtitle {
+            font-size: 1.2rem;
+            color: #888888;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Methodology Section */
+        .methodology {
+            padding: 120px 0;
+            background-color: #000000;
+            border-bottom: 1px solid #111111;
+        }
+        
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .method-item {
+            text-align: center;
+            padding: 40px 30px;
+            background: #111111;
+            border: 1px solid #222222;
+            transition: all 0.3s;
+        }
+        
+        .method-item:hover {
+            border-color: #444444;
+            transform: translateY(-10px);
+        }
+        
+        .method-icon {
+            font-size: 40px;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+        
+        .method-item h4 {
+            color: #ffffff;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .method-item p {
+            color: #888888;
+            line-height: 1.7;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 120px 0;
+            background-color: #000000;
+            text-align: center;
+            border-bottom: 1px solid #111111;
+        }
+        
+        .price-card {
+            background: #111111;
+            border-radius: 0;
+            padding: 60px 50px;
+            max-width: 700px;
+            margin: 0 auto;
+            border: 2px solid #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .price-amount {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .price-period {
+            color: #888888;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        .features-list {
+            list-style: none;
+            text-align: left;
+            max-width: 500px;
+            margin: 0 auto 50px;
+            position: relative;
+        }
+        
+        .features-list li {
+            padding: 15px 0;
+            color: #ffffff;
+            border-bottom: 1px solid #222222;
+            font-size: 1.1rem;
+        }
+        
+        .features-list li i {
+            color: #ffffff;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .disclaimer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #666666;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            position: relative;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #000000;
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid #111111;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: #666666;
+            text-decoration: none;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+        
+        .copyright {
+            color: #444444;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        
+        /* Modal for redirect message */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.98);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: #111111;
+            padding: 60px;
+            border-radius: 0;
+            max-width: 600px;
+            text-align: center;
+            border: 2px solid #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .modal-content h2 {
+            color: #ffffff;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .modal-content p {
+            color: #ffffff;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            line-height: 1.7;
+        }
+        
+        .modal-button {
+            background: #000000;
+            color: #ffffff;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border-radius: 0;
+            text-decoration: none;
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+        
+        .modal-button:hover {
+            background: #ffffff;
+            color: #000000;
+            transform: translateY(-5px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.3rem;
+            }
+            
+            .roi-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .method-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .rug-title {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .price-amount {
+                font-size: 4rem;
+            }
+            
+            .method-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .modal-content {
+                padding: 40px 20px;
+                margin: 0 20px;
+            }
+            
+            .rug-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text">getrugged.gg</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#roi">ALPHA</a></li>
+                    <li><a href="#methodology">METHOD</a></li>
+                    <li><a href="#pricing">ACCESS</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>getrugged.gg</h1>
+            <p class="hero-subtitle">getrugged.gg</p>
+            <button id="cta-button" class="cta-button">
+                GET ACCESS NOW <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ROI Section -->
+    <section id="roi" class="roi-section">
+        <div class="container">
+            <h2 class="section-title">QUANTIFIED PERFORMANCE</h2>
+            <div class="roi-container">
+                <div class="roi-card">
+                    <div class="roi-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Algorithmic Signal Precision</h3>
+                    <p>Our proprietary trading algorithms analyze on-chain data, whale movements, and market microstructure to deliver signals with 87.3% accuracy rate across all timeframes. Institutional-grade backtesting confirms consistent alpha generation.</p>
+                    <div class="roi-stats">
+                        <div class="stat">
+                            <div class="stat-value">87.3%</div>
+                            <div class="stat-label">Signal Accuracy</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">42.5x</div>
+                            <div class="stat-label">Average ROI</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="roi-card">
+                    <div class="roi-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Institutional Risk Protocols</h3>
+                    <p>Learn the same risk management protocols used by hedge funds and proprietary trading firms to protect capital while maximizing asymmetric opportunities in volatile crypto markets.</p>
+                    <div class="roi-stats">
+                        <div class="stat">
+                            <div class="stat-value">1:4.7</div>
+                            <div class="stat-label">Risk/Reward Ratio</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">-2.3%</div>
+                            <div class="stat-label">Max Drawdown</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LETS RUG LOL Card -->
+                <div class="rug-card">
+                    <div class="rug-title">LETS RUG LOL</div>
+                    <p class="rug-subtitle">Because sometimes the real alpha is knowing when to exit. Our members understand this better than anyone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section id="methodology" class="methodology">
+        <div class="container">
+            <h2 class="section-title">OUR METHODOLOGY</h2>
+            <div class="method-grid">
+                <div class="method-item">
+                    <div class="method-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h4>On-Chain Analysis</h4>
+                    <p>Real-time tracking of whale wallets, exchange flows, and smart contract activity to predict market movements before retail.</p>
+                </div>
+                
+                <div class="method-item">
+                    <div class="method-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4>AI Algorithms</h4>
+                    <p>Proprietary machine learning models trained on 7+ years of crypto market data to identify high-probability setups.</p>
+                </div>
+                
+                <div class="method-item">
+                    <div class="method-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h4>Insider Network</h4>
+                    <p>Direct connections with developers, VCs, and market makers for early access to token launches and partnerships.</p>
+                </div>
+                
+                <div class="method-item">
+                    <div class="method-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h4>Private Alpha</h4>
+                    <p>Information flow that never hits public channels - signals and analysis shared exclusively with getrugged.gg members.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">FOUNDING MEMBERSHIP</h2>
+            <div class="price-card">
+                <div class="price-amount">$1,500</div>
+                <div class="price-period">One-Time Payment • Lifetime Access</div>
+                
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Real-Time Alpha Signals & Alerts</li>
+                    <li><i class="fas fa-check"></i> Private Telegram Channels</li>
+                    <li><i class="fas fa-check"></i> Weekly Institutional Flow Analysis</li>
+                    <li><i class="fas fa-check"></i> Pre-Launch Token Research & Alpha</li>
+                    <li><i class="fas fa-check"></i> Direct Mentorship & Trade Reviews</li>
+                    <li><i class="fas fa-check"></i> Whale Wallet Tracking & Analysis</li>
+                    <li><i class="fas fa-check"></i> Risk Management Framework</li>
+                </ul>
+                
+                <button id="purchase-button" class="cta-button">
+                    SECURE YOUR SPOT NOW <i class="fas fa-lock"></i>
+                </button>
+                
+                <p class="disclaimer">Only 27 spots remaining at this price. Price increases to $2,500 once all spots are filled. No refunds. Trading involves substantial risk of loss.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Risk Disclaimer</a>
+                <a href="#">Contact</a>
+            </div>
+            <p class="copyright">© 2023 getrugged.gg. All rights reserved. This is not financial advice.</p>
+        </div>
+    </footer>
+
+    <!-- Redirect Modal -->
+    <div id="redirectModal" class="modal">
+        <div class="modal-content">
+            <h2>GET RUGGED</h2>
+            <p>You're being redirected to Telegram to complete your purchase and receive access to the getrugged.gg Insider Group.</p>
+            <p>The course and group access is $1,500.</p>
+            <p>Once redirected, send the preset message to begin the onboarding process.</p>
+            <button id="confirmRedirect" class="modal-button">CONTINUE TO TELEGRAM</button>
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const ctaButton = document.getElementById('cta-button');
+        const purchaseButton = document.getElementById('purchase-button');
+        const redirectModal = document.getElementById('redirectModal');
+        const confirmRedirect = document.getElementById('confirmRedirect');
+        
+        // Telegram redirect URL with preset message
+        // REPLACE "yourtelegramusername" with your actual Telegram username
+        const telegramURL = "https://t.me/yourtelegramusername?start=getrugged_gg";
+        
+        // Open modal when either CTA button is clicked
+        ctaButton.addEventListener('click', () => {
+            redirectModal.style.display = 'flex';
+        });
+        
+        purchaseButton.addEventListener('click', () => {
+            redirectModal.style.display = 'flex';
+        });
+        
+        // Redirect to Telegram when user confirms
+        confirmRedirect.addEventListener('click', () => {
+            // Close modal
+            redirectModal.style.display = 'none';
+            
+            // Redirect to Telegram with preset message
+            window.location.href = telegramURL;
+        });
+        
+        // Close modal if user clicks outside modal content
+        window.addEventListener('click', (event) => {
+            if (event.target === redirectModal) {
+                redirectModal.style.display = 'none';
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
